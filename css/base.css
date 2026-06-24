@@ -1,0 +1,87 @@
+/* ============================================================
+   base.css
+   Variabler, tema (lyst/mørkt), reset og grunnleggende typografi.
+   ============================================================ */
+
+:root {
+  --bg: #f4f6f8;
+  --card-bg: #ffffff;
+  --text: #15192b;
+  --muted: #5a6472;
+  --brand: #ba0c2f; /* Norsk rød */
+  --brand-blue: #00205b; /* Norsk blå */
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #0e1116;
+  --card-bg: #1a1f29;
+  --text: #f0f3f7;
+  --muted: #aab3c0;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+a {
+  color: var(--brand);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+.section__title {
+  font-size: 2rem;
+  margin-bottom: 1.75rem;
+  color: var(--brand-blue);
+}
+
+[data-theme="dark"] .section__title {
+  color: #6f9bff;
+}
+
+/* ----- Footer ----- */
+.site-footer {
+  background: var(--brand-blue);
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.site-footer__note {
+  /* Lys grå tekst på mørk blå bakgrunn */
+  color: #3a4a6d;
+  font-size: 0.9rem;
+}

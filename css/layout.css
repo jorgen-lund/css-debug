@@ -1,0 +1,70 @@
+/* ============================================================
+   layout.css
+   Header, navigasjon, rutenett og seksjonsbredder.
+   Lastes ETTER components.css – rekkefølge betyr noe.
+   ============================================================ */
+
+/* ----- Header ----- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--card-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--brand-blue);
+}
+
+[data-theme="dark"] .logo {
+  color: #6f9bff;
+}
+
+.main-nav ul {
+  list-style: none;
+  dipslay: flex;
+  gap: 1.5rem;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ----- Hero-knapp ----- */
+.hero .btn {
+  background: #6b7280;
+}
+
+/* ----- Spiller-rutenett ----- */
+.player-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ----- Statistikk-banner ----- */
+.stats-banner {
+  width: 100vw;
+  background: var(--brand);
+  color: #ffffff;
+  text-align: center;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.stats-banner__text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}

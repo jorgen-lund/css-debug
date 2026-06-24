@@ -1,0 +1,204 @@
+/* ============================================================
+   components.css
+   Knapper, kort, hero, badge, tabell.
+   ============================================================ */
+
+/* ----- Knapper ----- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+/* ----- Tema-knapp ----- */
+.theme-toggle {
+  background: transparent;
+  border: 2px solid currentColor;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* ----- Hero ----- */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  background-image:
+    linear-gradient(rgba(0, 32, 91, 0.55), rgba(0, 32, 91, 0.75)),
+    url("../images/norge_jubel.jpeg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+}
+
+.hero__overlay {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  color: #ffffff;
+}
+
+.hero__kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.hero__title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  margin: 0.5rem 0 1rem;
+}
+
+.hero__lead {
+  max-width: 38ch;
+  margin-bottom: 1.75rem;
+  font-size: 1.1rem;
+}
+
+/* ----- Spillerkort ----- */
+.player-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.player-card:hover {
+  transform: translateY(-6px);
+}
+
+.player-card:hover .player-card__name {
+  color: #ffffff;
+}
+
+.player-card__photo {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.player-card__name {
+  font-size: 1.15rem;
+  padding: 1rem 1rem 0.25rem;
+  color: var(--text);
+}
+
+.player-card__role {
+  padding: 0 1rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ----- Resultatkort ----- */
+.result-card {
+  padding: 1.25rem 1.25rem 1.4rem;
+}
+
+.result-card__stage {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.result-card__score {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.result-card__scorers {
+  margin: 0.4rem 0 0.75rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.result-card__meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ----- Kampkort ----- */
+.match-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.team-badge {
+  position: relative;
+  width: 120px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.team-badge img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.match-card__competition {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.match-card__teams {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.match-card__teams span {
+  color: var(--brand);
+  margin: 0 0.5rem;
+}
+
+.match-card__date {
+  color: var(--muted);
+}
+
+/* ----- Statistikk-tabell ----- */
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 0.9rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.stats-table th {
+  background: var(--brand-blue);
+  color: #ffffff;
+}

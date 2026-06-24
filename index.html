@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landslaget – På vei mot VM 2026</title>
+    <!-- Rekkefølgen på CSS-filene har betydning for debugging-øvelsene -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#">⚽ Landslaget</a>
+      <nav class="main-nav" aria-label="Hovedmeny">
+        <ul>
+          <li><a href="#spillere">Spillere</a></li>
+          <li><a href="#neste-kamp">Neste kamp</a></li>
+          <li><a href="#statistikk">Statistikk</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Bytt mellom lyst og mørkt tema">
+        🌙 Mørkt tema
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__overlay">
+          <p class="hero__kicker">VM 2026 · Gruppe I</p>
+          <h1 class="hero__title">Norge er videre til sluttspillet</h1>
+          <p class="hero__lead">
+            To strake seire i gruppespillet sikret avansement før siste kamp.
+            Møt troppen, se resultatene og dykk ned i statistikken.
+          </p>
+          <a class="btn btn--primary" href="#neste-kamp">Kjøp billetter</a>
+        </div>
+      </section>
+
+      <section id="spillere" class="squad section">
+        <h2 class="section__title">Troppen</h2>
+        <div class="player-grid">
+          <article class="player-card">
+            <img class="player-card__photo" src="images/haaland_scoring.jpeg" alt="Erling Braut Haaland scorer" />
+            <h3 class="player-card__name">Erling Braut Haaland</h3>
+            <p class="player-card__role">Spiss</p>
+          </article>
+          <article class="player-card">
+            <img class="player-card__photo" src="images/berge-nyland-ryserson-nusa-aursnes.webp" alt="Midtbanespillere på landslaget" />
+            <h3 class="player-card__name">Sander Berge</h3>
+            <p class="player-card__role">Midtbane</p>
+          </article>
+          <article class="player-card">
+            <img class="player-card__photo" src="images/norge_sortDrakt.webp" alt="Spiller i sort bortedrakt" />
+            <h3 class="player-card__name">Martin Ødegaard</h3>
+            <p class="player-card__role">Kaptein</p>
+          </article>
+          <article class="player-card">
+            <img class="player-card__photo" src="images/norge_ro.jpeg" alt="Landslagsspiller konsentrert" />
+            <h3 class="player-card__name">Antonio Nusa</h3>
+            <p class="player-card__role">Kant</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="spilte-kamper" class="squad section">
+        <h2 class="section__title">Spilte kamper · Gruppe I</h2>
+        <div class="player-grid">
+          <article class="player-card result-card">
+            <p class="result-card__stage">Gruppe I · 1. runde</p>
+            <p class="result-card__score">Irak 1–4 Norge</p>
+            <p class="result-card__scorers">Haaland 29', 43' · Østigård 76' · selvmål 90+6'</p>
+            <p class="result-card__meta">16. juni · Gillette Stadium, Foxborough</p>
+          </article>
+          <article class="player-card result-card">
+            <p class="result-card__stage">Gruppe I · 2. runde</p>
+            <p class="result-card__score">Norge 3–2 Senegal</p>
+            <p class="result-card__scorers">Pedersen 43' · Haaland 48', 58' (I. Sarr 53', 90+3')</p>
+            <p class="result-card__meta">22. juni · MetLife Stadium, East Rutherford</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="neste-kamp" class="next-match section">
+        <h2 class="section__title">Neste kamp</h2>
+        <article class="match-card">
+          <div class="team-badge">
+            <img src="images/norge_jubel.jpeg" alt="Norge jubler" />
+          </div>
+          <div class="match-card__info">
+            <p class="match-card__competition">VM 2026 · Gruppe I · 3. runde</p>
+            <p class="match-card__teams">Norge <span>vs</span> Frankrike</p>
+            <p class="match-card__date">26. juni 2026 · Gillette Stadium, Foxborough</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="stats-banner">
+        <p class="stats-banner__text">2 seire av 2 · 7 mål scoret · 3 sluppet inn · videre til sluttspill</p>
+      </section>
+
+      <section id="statistikk" class="section">
+        <h2 class="section__title">Norske målscorere i VM 2026</h2>
+        <table class="stats-table">
+          <thead>
+            <tr><th>Spiller</th><th>Kamper</th><th>Mål</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Erling Braut Haaland</td><td>2</td><td>4</td></tr>
+            <tr><td>Marcus Holmgren Pedersen</td><td>2</td><td>1</td></tr>
+            <tr><td>Leo Østigård</td><td>2</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__note">© 2026 Landslaget · Laget for å demonstrere CSS-debugging i dev tools.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
