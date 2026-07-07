@@ -1,7 +1,14 @@
-# FASIT – CSS-debugging øvelser
+# FASIT – dev tools-øvelser
 
-Denne siden inneholder **8 bevisste feil** som skal demonstreres og feilsøkes med
+Denne siden inneholder **15 bevisste feil** som skal demonstreres og feilsøkes med
 nettleserens dev tools. Hold denne filen skjult for publikum.
+
+- **Feil 1–8:** CSS (Elements/Styles-panelet)
+- **Feil 9–11:** Nettverk (Network-panelet)
+- **Feil 12–15:** Ytelse og Lighthouse
+
+**Oppstart:** siden MÅ kjøres via serveren for at API- og cache-øvelsene skal
+virke: `node server.js` i denne mappen → [http://localhost:3000](http://localhost:3000)
 
 Rekkefølge på CSS-filer i `index.html` (har betydning):
 `base.css` → `components.css` → `layout.css`
@@ -104,15 +111,136 @@ Bildet arver 100 % av en høyde som ikke finnes.
 
 ---
 
+## 9. Feilet API-kall – 404 (skrivefeil i URL)
+
+**Hvor:** [js/main.js](js/main.js) – `lastMaalscorere()`
+**Feil:** Henter fra `/api/scores`, men endepunktet heter `/api/scorers`.
+**Symptom:** Tabellen «Norske målscorere i VM 2026» er helt tom. I Console
+ligger det en `TypeError: scorere.map is not a function` (404-svaret er et
+JSON-objekt, ikke en liste).
+**I dev tools:** **Network → Fetch/XHR**-filteret viser `scores` som **rød rad
+med status 404**. Klikk på raden → **Response** viser feilmeldingen fra serveren.
+Poeng: Console forteller at noe gikk galt, Network forteller *hvorfor*.
+**Fiks:** `fetch("/api/scores")` → `fetch("/api/scorers")`. Bonuspoeng:
+sjekk `res.ok` og vis en feilmelding i UI-et.
+
+---
+
+## 10. Treg API-respons uten loading-state
+
+**Hvor:** [server.js](server.js) – `/api/next-match` har en kunstig forsinkelse
+på 2,5 s. [js/main.js](js/main.js) – `lastNesteKamp()` viser ingen
+lastetilstand, og kortet i HTML-en er tomt til svaret kommer.
+**Symptom:** «Neste kamp»-kortet står tomt i 2,5 sekunder etter hver reload.
+Med **throttling (Slow 4G)** blir det enda verre.
+**I dev tools:** **Network → Waterfall**: finn `next-match`, se at nesten hele
+tiden ligger i **Waiting for server response (TTFB)** under **Timing**-fanen.
+Poeng: grønn/blå stripe = nedlasting, mens venting = serveren er treg – to helt
+ulike problemer med ulike løsninger.
+**Fiks (to nivåer):** 1) Frontend: vis «Laster …» i kortet mens man venter.
+2) Backend: fjern/reduser forsinkelsen i `server.js` (i virkeligheten: cache
+eller optimaliser spørringen).
+
+---
+
+## 11. Bilder caches aldri (`Cache-Control: no-store`)
+
+**Hvor:** [server.js](server.js) – alle bildefiler sendes med
+`Cache-Control: no-store` («midlertidig under utvikling» – klassikeren som ble
+med til prod).
+**Symptom:** Hver eneste reload laster ~3 MB bilder på nytt. På treg linje
+lastes hele siden sakte – hver gang.
+**I dev tools:** **Network**: reload to ganger og se at bildene får status
+**200 og full størrelse begge ganger** i Size-kolonnen. Sammenlign med
+CSS/JS-filene som får **304 Not Modified** (`no-cache` = revalider). Klikk et
+bilde → **Headers → Response Headers → `Cache-Control: no-store`**. Vis også
+hvordan **Disable cache**-checkboxen gjør akkurat det samme med vilje.
+**Fiks:** I `server.js`: `no-store` → f.eks.
+`public, max-age=86400` for bilder. Reload → Size-kolonnen viser
+**(memory cache)** / **(disk cache)** og 0 ms.
+
+---
+
+## 12. Gigantisk hero-bilde (LCP-dreper)
+
+**Hvor:** [css/components.css](css/components.css) – `.hero` bruker
+`images/hero_jubel_original.jpg` (5200 px bred, ~2,3 MB – «originalen fra
+fotografen»). Optimalisert versjon finnes: `images/norge_jubel.jpeg` (44 kB).
+**Symptom:** Hero-en poppar inn sent; med **Slow 4G-throttling** er siden
+«ferdig» lenge før bakgrunnen dukker opp. Lighthouse slakter LCP.
+**I dev tools:** **Network → Img**, sortér på **Size** – 2,3 MB øverst.
+**Lighthouse → Performance**: «Improve image delivery» / LCP-elementet pekes
+ut. Kjør gjerne med throttling og vis **filmstrip** i Performance-panelet.
+**Fiks:** Bytt tilbake til `norge_jubel.jpeg` i `.hero`-regelen. Snakk om
+responsive bilder (`srcset`/`image-set`) og riktig eksportstørrelse.
+Bonus: ingen bilder på siden har `loading="lazy"` – bilder under folden
+(spillerkort, øyeblikket) burde hatt det.
+
+---
+
+## 13. Bilde uten dimensjoner (layout shift / CLS)
+
+**Hvor:** [index.html](index.html) – `<img class="moment__photo">` i
+«Øyeblikket»-seksjonen har verken `width`/`height`-attributter eller
+CSS-høyde/`aspect-ratio`.
+**Symptom:** Innholdet under hopper ned når bildet lastes (tydeligst med
+throttling + Disable cache). Lighthouse flagger «Image elements do not have
+explicit width and height» og CLS-score påvirkes.
+**I dev tools:** **Lighthouse → Performance** (unsized images + CLS), eller
+**Performance-panelet**: ta opp en reload og se etter **Layout shift**-hendelser.
+**Fiks:** Sett `width`- og `height`-attributter på bildet (f.eks.
+`width="1200" height="800"`) eller `aspect-ratio` i CSS, så reserverer
+nettleseren plassen før bildet er lastet.
+
+---
+
+## 14. Render-blokkerende skript i `<head>`
+
+**Hvor:** [index.html](index.html) – `<script src="js/analytics.js"></script>`
+ligger i `<head>` uten `defer`/`async`. [js/analytics.js](js/analytics.js)
+blokkerer hovedtråden i ~600 ms («sporing fra sponsorbyrået»).
+**Symptom:** Hvit side merkbart lenger ved hver load. Lighthouse:
+«Eliminate render-blocking resources» / lang FCP.
+**I dev tools:** **Performance-panelet**: ta opp en reload → lang gul
+**Evaluate script**-blokk for `analytics.js` FØR første paint. Også synlig i
+**Network → Waterfall**: HTML-parsingen stopper opp.
+**Fiks:** Legg på `defer` (eller flytt skriptet til slutten av `<body>`).
+Diskuter gjerne tredjeparts-skript som reell ytelsesrisiko.
+
+---
+
+## 15. Manglende meta description og alt-tekst (SEO / a11y)
+
+**Hvor:** [index.html](index.html) – `<head>` mangler
+`<meta name="description">`, og bildet av Antonio Nusa
+(`norge_ro.jpeg`) mangler `alt`-attributt.
+**Symptom:** Ikke synlig i UI-et – dette er poenget! Lighthouse
+**SEO**-kategorien flagger manglende meta description, og
+**Accessibility** flagger «Image elements do not have `[alt]` attributes».
+**I dev tools:** Kjør **Lighthouse → Accessibility + SEO**. Vis at rapporten
+peker rett på elementet i Elements-panelet.
+**Fiks:** Legg til
+`<meta name="description" content="Følg Norge på vei mot VM-tittelen 2026." />`
+og `alt="Antonio Nusa konsentrert før avspark"`.
+
+---
+
 ## Rask sjekkliste for presentasjonen
 
-| # | Tema i dev tools                                  | Seksjon         |
-|---|---------------------------------------------------|-----------------|
-| 1 | Ugyldig egenskap / skrivefeil                     | Header-meny     |
-| 2 | Spesifisitet og overstyring (gjennomstreket)      | Hero-knapp      |
-| 3 | Gråtonede egenskaper uten `display`               | Spiller-grid    |
-| 4 | Tvinge `:hover` med :hov-panelet                  | Spillerkort     |
-| 5 | Lyst/mørkt tema og CSS-variabler                  | Spillerkort     |
-| 6 | Kontrast / fargeblindhet-emulering                | Footer          |
-| 7 | Finne kilde til horisontal scroll                 | Statistikk-banner |
-| 8 | Forelder med 0 høyde skjuler barn                 | Kampkort-badge  |
+| #  | Tema i dev tools                                  | Seksjon / fil      |
+|----|---------------------------------------------------|--------------------|
+| 1  | Ugyldig egenskap / skrivefeil                     | Header-meny        |
+| 2  | Spesifisitet og overstyring (gjennomstreket)      | Hero-knapp         |
+| 3  | Gråtonede egenskaper uten `display`               | Spiller-grid       |
+| 4  | Tvinge `:hover` med :hov-panelet                  | Spillerkort        |
+| 5  | Lyst/mørkt tema og CSS-variabler                  | Spillerkort        |
+| 6  | Kontrast / fargeblindhet-emulering                | Footer             |
+| 7  | Finne kilde til horisontal scroll                 | Statistikk-banner  |
+| 8  | Forelder med 0 høyde skjuler barn                 | Kampkort-badge     |
+| 9  | 404 i Network (Fetch/XHR, rød rad)                | Målscorer-tabell   |
+| 10 | Treg respons, Timing/TTFB, throttling             | Neste kamp-kort    |
+| 11 | Cache-headere, 200 vs 304 vs memory cache         | Alle bilder        |
+| 12 | Stort bilde, Size-kolonnen, LCP                   | Hero-bakgrunn      |
+| 13 | Layout shift / unsized images                     | Øyeblikket-bilde   |
+| 14 | Render-blokkerende skript, Performance-panelet    | analytics.js       |
+| 15 | Lighthouse SEO + Accessibility                    | head / Nusa-bilde  |

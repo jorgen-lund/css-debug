@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/layout.css" />
+    <!-- Sporing fra sponsorbyrået -->
+    <script src="js/analytics.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -27,14 +29,28 @@
     <main>
       <section class="hero">
         <div class="hero__overlay">
-          <p class="hero__kicker">VM 2026 · Gruppe I</p>
-          <h1 class="hero__title">Norge er videre til sluttspillet</h1>
+          <p class="hero__kicker">VM 2026 · Åttedelsfinale</p>
+          <h1 class="hero__title">Norge slo Brasil – kvartfinalen venter!</h1>
           <p class="hero__lead">
-            To strake seire i gruppespillet sikret avansement før siste kamp.
-            Møt troppen, se resultatene og dykk ned i statistikken.
+            Haaland og Nyland senket Brasil 2–1 i åttedelsfinalen. Nå venter
+            England kvartfinalen. Møt troppen og dykk ned i statistikken.
           </p>
           <a class="btn btn--primary" href="#neste-kamp">Kjøp billetter</a>
         </div>
+      </section>
+
+      <section class="moment section">
+        <h2 class="section__title">Øyeblikket</h2>
+        <figure class="moment__figure">
+          <img
+            class="moment__photo"
+            src="images/haaland_scoring.jpeg"
+            alt="Haaland setter inn 1–0 mot Brasil"
+          />
+          <figcaption class="moment__caption">
+            Haaland setter inn 1–0 mot Brasil etter 55 minutter.
+          </figcaption>
+        </figure>
       </section>
 
       <section id="spillere" class="squad section">
@@ -56,7 +72,7 @@
             <p class="player-card__role">Kaptein</p>
           </article>
           <article class="player-card">
-            <img class="player-card__photo" src="images/norge_ro.jpeg" alt="Landslagsspiller konsentrert" />
+            <img class="player-card__photo" src="images/norge_ro.jpeg" />
             <h3 class="player-card__name">Antonio Nusa</h3>
             <p class="player-card__role">Kant</p>
           </article>
@@ -78,6 +94,24 @@
             <p class="result-card__scorers">Pedersen 43' · Haaland 48', 58' (I. Sarr 53', 90+3')</p>
             <p class="result-card__meta">22. juni · MetLife Stadium, East Rutherford</p>
           </article>
+          <article class="player-card result-card">
+            <p class="result-card__stage">Gruppe I · 3. runde</p>
+            <p class="result-card__score">Norge 1–1 Frankrike</p>
+            <p class="result-card__scorers">Ødegaard 71' (Mbappé 34')</p>
+            <p class="result-card__meta">26. juni · Gillette Stadium, Foxborough</p>
+          </article>
+          <article class="player-card result-card">
+            <p class="result-card__stage">Sekstendelsfinale</p>
+            <p class="result-card__score">Norge 2–0 Paraguay</p>
+            <p class="result-card__scorers">Haaland 12' · Nusa 67'</p>
+            <p class="result-card__meta">1. juli · Lincoln Financial Field, Philadelphia</p>
+          </article>
+          <article class="player-card result-card">
+            <p class="result-card__stage">Åttedelsfinale</p>
+            <p class="result-card__score">Norge 2–1 Brasil</p>
+            <p class="result-card__scorers">Haaland 55' · Sørloth 90+2' (Vinícius 71')</p>
+            <p class="result-card__meta">6. juli · Hard Rock Stadium, Miami</p>
+          </article>
         </div>
       </section>
 
@@ -88,15 +122,16 @@
             <img src="images/norge_jubel.jpeg" alt="Norge jubler" />
           </div>
           <div class="match-card__info">
-            <p class="match-card__competition">VM 2026 · Gruppe I · 3. runde</p>
-            <p class="match-card__teams">Norge <span>vs</span> Frankrike</p>
-            <p class="match-card__date">26. juni 2026 · Gillette Stadium, Foxborough</p>
+            <!-- Fylles inn fra API-et -->
+            <p class="match-card__competition"></p>
+            <p class="match-card__teams"></p>
+            <p class="match-card__date"></p>
           </div>
         </article>
       </section>
 
       <section class="stats-banner">
-        <p class="stats-banner__text">2 seire av 2 · 7 mål scoret · 3 sluppet inn · videre til sluttspill</p>
+        <p class="stats-banner__text">5 kamper · 4 seire · 12 mål scoret · videre til kvartfinale</p>
       </section>
 
       <section id="statistikk" class="section">
@@ -106,9 +141,7 @@
             <tr><th>Spiller</th><th>Kamper</th><th>Mål</th></tr>
           </thead>
           <tbody>
-            <tr><td>Erling Braut Haaland</td><td>2</td><td>4</td></tr>
-            <tr><td>Marcus Holmgren Pedersen</td><td>2</td><td>1</td></tr>
-            <tr><td>Leo Østigård</td><td>2</td><td>1</td></tr>
+            <!-- Fylles inn fra API-et -->
           </tbody>
         </table>
       </section>
