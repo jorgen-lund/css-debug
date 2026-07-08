@@ -266,8 +266,8 @@ lastes. Tydeligst med throttling + Disable cache.
 
 <details><summary>Hint 1</summary>
 Kjør Lighthouse og se på CLS / «Image elements do not have explicit width and
-height», eller ta opp en reload i <strong>Performance</strong>-panelet og se
-etter <strong>Layout shift</strong>-markeringer.
+height». Du kan også reloade med throttling + Disable cache og se innholdet
+under bildet hoppe idet bildet lastes.
 </details>
 <details><summary>Hint 2</summary>
 Finn bildet i «Øyeblikket». Hva vet nettleseren om størrelsen på bildet <em>før</em>
@@ -284,9 +284,8 @@ mangler <code>width</code>/<code>height</code>. Sett dem (f.eks.
 Siden bruker påfallende lang tid før den tegner noe i det hele tatt.
 
 <details><summary>Hint 1</summary>
-Ta opp en reload i <strong>Performance-panelet</strong> og se etter en lang gul
-<strong>Evaluate script</strong>-blokk før første paint. Lighthouse:
-«Eliminate render-blocking resources».
+Kjør Lighthouse og se etter «Eliminate render-blocking resources» – den peker
+på skriptet som forsinker første tegning av siden.
 </details>
 <details><summary>Hint 2</summary>
 Se i <strong>Network → Waterfall</strong>: hvilket skript lastes i

@@ -174,7 +174,7 @@ fotografen»). Optimalisert versjon finnes: `images/norge_jubel.jpeg` (44 kB).
 «ferdig» lenge før bakgrunnen dukker opp. Lighthouse slakter LCP.
 **I dev tools:** **Network → Img**, sortér på **Size** – 2,3 MB øverst.
 **Lighthouse → Performance**: «Improve image delivery» / LCP-elementet pekes
-ut. Kjør gjerne med throttling og vis **filmstrip** i Performance-panelet.
+ut. Kjør gjerne med **Slow 4G-throttling** og vis hvor sent bildet dukker opp.
 **Fiks:** Bytt tilbake til `norge_jubel.jpeg` i `.hero`-regelen. Snakk om
 responsive bilder (`srcset`/`image-set`) og riktig eksportstørrelse.
 Bonus: ingen bilder på siden har `loading="lazy"` – bilder under folden
@@ -190,8 +190,8 @@ Bonus: ingen bilder på siden har `loading="lazy"` – bilder under folden
 **Symptom:** Innholdet under hopper ned når bildet lastes (tydeligst med
 throttling + Disable cache). Lighthouse flagger «Image elements do not have
 explicit width and height» og CLS-score påvirkes.
-**I dev tools:** **Lighthouse → Performance** (unsized images + CLS), eller
-**Performance-panelet**: ta opp en reload og se etter **Layout shift**-hendelser.
+**I dev tools:** **Lighthouse → Performance** (unsized images + CLS). Eller
+reload med throttling + Disable cache og se innholdet under bildet hoppe.
 **Fiks:** Sett `width`- og `height`-attributter på bildet (f.eks.
 `width="1200" height="800"`) eller `aspect-ratio` i CSS, så reserverer
 nettleseren plassen før bildet er lastet.
@@ -206,9 +206,9 @@ blokkerer). Fila ligger i [public/analytics.js](public/analytics.js) og
 blokkerer hovedtråden i ~600 ms («sporing fra sponsorbyrået»).
 **Symptom:** Hvit side merkbart lenger ved hver load. Lighthouse:
 «Eliminate render-blocking resources» / lang FCP.
-**I dev tools:** **Performance-panelet**: ta opp en reload → lang gul
-**Evaluate script**-blokk for `analytics.js` FØR første paint. Også synlig i
-**Network → Waterfall**: HTML-parsingen stopper opp.
+**I dev tools:** **Lighthouse**: «Eliminate render-blocking resources». Også
+synlig i **Network → Waterfall**: `analytics.js` lastes helt i starten og
+stopper HTML-parsingen FØR første paint.
 **Fiks:** Legg på `defer` (eller flytt skriptet til slutten av `<body>`).
 Diskuter gjerne tredjeparts-skript som reell ytelsesrisiko.
 
@@ -251,5 +251,5 @@ i `index.html`, og gi Nusa `alt: "Antonio Nusa konsentrert før avspark"` i
 | 11 | Cache-headere, 200 vs 304 vs memory cache         | Alle bilder        |
 | 12 | Stort bilde, Size-kolonnen, LCP                   | Hero-bakgrunn      |
 | 13 | Layout shift / unsized images                     | Øyeblikket-bilde   |
-| 14 | Render-blokkerende skript, Performance-panelet    | analytics.js       |
+| 14 | Render-blokkerende skript (Lighthouse + Network)  | analytics.js       |
 | 15 | Lighthouse SEO + Accessibility                    | head / Nusa-bilde  |

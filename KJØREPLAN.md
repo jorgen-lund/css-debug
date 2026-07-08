@@ -101,10 +101,10 @@ rapporten være «bestillingslisten»:
 2. **Feil 13 – layout shift.** «Unsized images»-funnet i rapporten. Demo:
    throttling + reload, se innholdet hoppe. Fiks: `width`/`height` på
    `.moment__photo` i `Moment.tsx`.
-3. **Feil 14 – blokkerende analytics.js.** Ta opp en reload i
-   **Performance-panelet**: lang gul Evaluate script-blokk før første paint.
-   Fiks: `defer` på `<script>`-en i `index.html`. Kjør gjerne opptaket på nytt
-   og vis forskjellen.
+3. **Feil 14 – blokkerende analytics.js.** Lighthouse: «Eliminate
+   render-blocking resources». Vis i **Network → Waterfall** hvordan skriptet i
+   `<head>` stopper HTML-parsingen før første paint. Fiks: `defer` på
+   `<script>`-en i `index.html`. Kjør gjerne Lighthouse på nytt og vis forskjellen.
 4. **Feil 15 – SEO/a11y.** Manglende meta description (`index.html`) +
    manglende alt på Nusa-bildet (`src/data/players.ts`). Vis hvordan
    Lighthouse-funn klikker seg rett inn i Elements-panelet. Fiks begge.
@@ -121,7 +121,6 @@ før/etter-score. Det er den beste avslutningen visuelt.
 - Console som feilsøkings-startpunkt
 - Network: filtre (Fetch/XHR, Img), Status/Size/Time/Waterfall, Timing/TTFB,
   Headers, Response, Disable cache, throttling-presets
-- Performance-panelet: opptak, Evaluate script, layout shifts, filmstrip
 - Lighthouse: Performance, Accessibility, SEO – og før/etter-måling
 
 ## Feilsøking av workshopen selv
