@@ -36,7 +36,7 @@
   min-height: 70vh;
   background-image:
     linear-gradient(rgba(0, 32, 91, 0.55), rgba(0, 32, 91, 0.75)),
-    url("../images/hero_jubel_original.jpg");
+    url("/images/hero_jubel_original.jpg");
   background-size: cover;
   background-position: center;
   display: flex;
