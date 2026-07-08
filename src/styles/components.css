@@ -36,7 +36,7 @@
   min-height: 70vh;
   background-image:
     linear-gradient(rgba(0, 32, 91, 0.55), rgba(0, 32, 91, 0.75)),
-    url("../images/norge_jubel.jpeg");
+    url("/images/hero_jubel_original.jpg");
   background-size: cover;
   background-position: center;
   display: flex;
@@ -66,6 +66,19 @@
   max-width: 38ch;
   margin-bottom: 1.75rem;
   font-size: 1.1rem;
+}
+
+/* ----- Øyeblikket ----- */
+.moment__photo {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.moment__caption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 /* ----- Spillerkort ----- */
